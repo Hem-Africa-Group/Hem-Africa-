@@ -560,7 +560,6 @@ document.addEventListener("DOMContentLoaded", () => {
       if (best) addCareMessage(best.answer);
       else addCareMessage("I can help with HEM Africa, our products, website services, Pinglo, HEM Media Network, HEM Finance and contact information. I don't want to guess about something outside my knowledge â€” would you like me to connect you with HEM Africa on WhatsApp?");
     }, 180);
-    <script type="module" src="/hem-account-widget.js"></script>
   }
   if (careMessages) addCareMessage("Hi! I'm HEM Care. I'm available 24/7 to answer common questions about HEM Africa, our products and services. What can I help you with?");
   careLauncher?.addEventListener("click", () => { carePanel.classList.add("show"); carePanel.setAttribute("aria-hidden", "false"); setTimeout(() => careInput?.focus(), 80); });
@@ -569,5 +568,6 @@ document.addEventListener("DOMContentLoaded", () => {
   careQuick?.querySelectorAll("button").forEach(b => b.addEventListener("click", () => careAnswer(b.dataset.question)));
 });
 </script>
+<script type="module" src="/hem-account-widget.js"></script>
 </body>
 </html>
