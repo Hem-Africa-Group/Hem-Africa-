@@ -1,0 +1,19 @@
+{
+  "name": "hem-account-functions",
+  "private": true,
+  "main": "index.js",
+  "engines": {
+    "node": "22"
+  },
+  "scripts": {
+    "lint": "node --check index.js"
+  },
+  "dependencies": {
+    "firebase-admin": "^13.6.0",
+    "firebase-functions": "^7.1.0"
+  },
+  "overrides": {
+    "uuid": "^11.1.1",
+    "@firebase/util": "1.15.3"
+  }
+}
