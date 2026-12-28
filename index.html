@@ -87,6 +87,12 @@ img,svg,video,canvas{max-width:100%;height:auto}
 .nav-cta{padding:11px 16px;border-radius:999px;background:var(--navy);color:#fff;font-size:11px;font-weight:900;transition:transform .25s ease,box-shadow .25s ease}
 .nav-cta:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,31,92,.25)}
 .nav-toggle{display:none;border:1px solid var(--line);background:#fff;border-radius:12px;width:42px;height:42px;cursor:pointer}
+.nav-account{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:42px;padding:5px 12px 5px 6px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.92);color:var(--navy);font-size:10px;font-weight:900;white-space:nowrap;transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}
+.nav-account:hover{transform:translateY(-2px);border-color:#b7c9e8;box-shadow:0 8px 22px rgba(0,31,92,.09)}
+.nav-account-avatar{width:30px;height:30px;display:grid;place-items:center;border-radius:50%;background:#edf3ff;color:var(--blue);font-size:10px;font-weight:900;position:relative;flex:0 0 30px}
+.nav-account-avatar svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.nav-account.signed-in .nav-account-avatar{background:var(--navy);color:#fff}
+.nav-account.signed-in .nav-account-avatar:after{content:"";position:absolute;width:8px;height:8px;right:-1px;bottom:0;border:2px solid #fff;border-radius:50%;background:#16b978}
 
 .hero{min-height:880px;padding:150px 0 80px;position:relative;overflow:hidden;
  background:radial-gradient(circle at 78% 15%,rgba(0,51,153,.13),transparent 24rem),
@@ -247,6 +253,8 @@ img,svg,video,canvas{max-width:100%;height:auto}
 @media(max-width:700px){
  .container{width:min(calc(100% - 24px),1240px)}
  .nav-links,.nav-cta{display:none}
+ .nav-account{margin-left:auto;min-height:40px;padding-right:10px}
+ .nav-account-avatar{width:29px;height:29px;flex-basis:29px}
  .nav-toggle{display:block}
  .nav-links.mobile{display:flex;position:absolute;left:12px;right:12px;top:68px;flex-direction:column;gap:2px;padding:12px;background:#fff;border:1px solid var(--line);border-radius:17px;box-shadow:0 20px 55px rgba(0,31,92,.12)}
  .nav-links.mobile a{padding:11px}
@@ -264,6 +272,7 @@ img,svg,video,canvas{max-width:100%;height:auto}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 </style><script src="/hem-public-control.js?v=20260919-03" defer></script></head>
 <body>
+    <a class="nav-account" id="hemAccountNav" href="/account" aria-label="Sign in to your HEM Account"><span class="nav-account-avatar" id="hemAccountAvatar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.6"></circle><path d="M4.8 20c.6-3.6 3.2-5.5 7.2-5.5s6.6 1.9 7.2 5.5"></path></svg></span><span id="hemAccountLabel">Sign in</span></a>
 
 <header class="nav">
   <div class="container nav-inner">
@@ -551,6 +560,7 @@ document.addEventListener("DOMContentLoaded", () => {
       if (best) addCareMessage(best.answer);
       else addCareMessage("I can help with HEM Africa, our products, website services, Pinglo, HEM Media Network, HEM Finance and contact information. I don't want to guess about something outside my knowledge â€” would you like me to connect you with HEM Africa on WhatsApp?");
     }, 180);
+    <script type="module" src="/hem-account-widget.js"></script>
   }
   if (careMessages) addCareMessage("Hi! I'm HEM Care. I'm available 24/7 to answer common questions about HEM Africa, our products and services. What can I help you with?");
   careLauncher?.addEventListener("click", () => { carePanel.classList.add("show"); carePanel.setAttribute("aria-hidden", "false"); setTimeout(() => careInput?.focus(), 80); });
